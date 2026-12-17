@@ -9,6 +9,16 @@ class SearchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.stats = build()
 
+    def test_dragon_king(self):
+        title = "东面的袁术（东海龙王袁术）"
+        self.assertIn(title, [r["title"] for r in ask("袁术")["results"]])
+        for query in ("东海龙王", "东海龙王机制", "袁术为什么是东海龙王？"):
+            item = ask(query)["results"][0]
+            self.assertEqual(item["title"], title)
+            self.assertEqual(item["original"][0], "029")
+            self.assertTrue(any(r[0] == "033" and "虾兵蟹将" in r[2] for r in item["reuses"]))
+        self.assertEqual(ask("东海帝王")["results"][0]["original"][0], "066")
+
     def test_all_theories(self):
         self.assertEqual(self.stats["理论"], 87)
         self.assertEqual(self.stats["scenes"], 162)

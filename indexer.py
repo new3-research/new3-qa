@@ -74,10 +74,14 @@ def build():
             scenes=scenes[title], scope=scope, model=decl, proof=proof,
             lean=base+"Zhebang/"+decl.split(".")[0]+".lean",
             registry=base+"Zhebang/Observations/Registry.lean")
+    reuses = defaultdict(list)
+    for title, ep, stamp, track, text, url in rows("memes/reuses.tsv"):
+        reuses[title].append([ep, stamp, text, url, track])
     for title, keys in rows("memes/aliases.tsv"):
-        aliases[title].append(keys)
+        aliases[title].extend(keys.split("|"))
     for title, keys, ep, wt, white, bt, blue, note, wu, bu in rows("memes/index.tsv"):
         doc("梗", title, keys+" "+" ".join(aliases[title]), answer=note,
+            aliases=aliases[title], reuses=reuses[title],
             quotes=[[ep,bt,blue,bu]], original=[ep,wt,white,wu])
     for title, keys, blue, white, count, first, last, stamp, text, url, line, note in rows("people/index.tsv"):
         doc("人物", title, keys, answer=f"称呼命中 {count} 期，蓝字 {blue} 行，白字 {white} 行。"+note,

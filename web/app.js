@@ -49,6 +49,10 @@ function card(item,first) {
     const d = section(a,'折棒原话 · '+item.quotes.length,first);
     item.quotes.forEach(q=>cue(d,q));
   }
+  if (item.reuses?.length) {
+    const d = section(a,'跨期复用线索（按字幕匹配） · '+item.reuses.length,false);
+    item.reuses.forEach(q=>cue(d,q));
+  }
   if (item.scenes) {
     const d = section(a,'剧情观测与原片白字 · '+item.scenes.length,first);
     for (const s of item.scenes) {

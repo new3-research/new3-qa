@@ -23,6 +23,8 @@ def collect(docs, hits):
             add(f"原片 · {ep} {stamp}",text,url)
         for ep, stamp, text, url in d.get("quotes", [])[:10]:
             add(f"折棒 · {ep} {stamp}",text,url)
+        for ep, stamp, text, url, track in d.get("reuses", [])[:6]:
+            add(f"复用线索（字面匹配） · {track} · {ep} {stamp}",text,url)
         for scene in d.get("scenes", [])[:6]:
             add("观测 · "+scene["ep"]+" "+scene["stamp"],scene["note"],scene["source"])
             for text, url in scene["white"][:2]:

@@ -112,6 +112,9 @@ def retrieve(con, question, mode):
             score = 70
         elif len(term)>=2 and term in clean(keys):
             score = 45
+        if kind == "梗" and score < 70:
+            if any(clean(alias) in q for alias in json.loads(raw).get("aliases", [])):
+                score = 65
         if title == target:
             score = max(score,110)
         if score:
