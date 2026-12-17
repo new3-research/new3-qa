@@ -25,6 +25,14 @@ class SearchTests(unittest.TestCase):
             self.assertTrue(any(r[0] == "033" and "虾兵蟹将" in r[2] for r in item["reuses"]))
         self.assertEqual(ask("东海帝王")["results"][0]["original"][0], "066")
 
+    def test_mangdang(self):
+        for q, first in [("为什么从长安到洛阳必须经过芒砀山？", "Mangdang.between"),
+                         ("芒砀山怎么跑到徐州了？", "Mangdang.Relocation")]:
+            items = ask(q)["results"]
+            self.assertEqual(items[0]["model"], first)
+            self.assertEqual({item["model"] for item in items[:2]},
+                             {"Mangdang.between", "Mangdang.Relocation"})
+
     def test_geography(self):
         for q, model in [
             ("袁绍为什么忽近忽远？", "Locations.invitations"),
@@ -40,8 +48,8 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(ask(q)["results"][0]["model"], model)
 
     def test_all_theories(self):
-        self.assertEqual(self.stats["理论"], 114)
-        self.assertEqual(self.stats["scenes"], 206)
+        self.assertEqual(self.stats["理论"], 116)
+        self.assertEqual(self.stats["scenes"], 211)
         for title, model, proof, _ in rows("theories/models.tsv"):
             with self.subTest(title=title):
                 doc = ask(title, "理论")["results"][0]
