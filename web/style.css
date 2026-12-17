@@ -1,0 +1,62 @@
+:root{--red:#993b27;--paper:#f8f6ef;--text:#20352f;--line:#deddd2;--muted:#606f69}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:16px/1.75 system-ui,sans-serif}
+h1,h2,h3,.brand,.submit{font-family:"Songti SC","Noto Serif SC",serif}
+a{text-decoration:none;color:var(--red)}
+a:hover{text-decoration:underline}
+header,nav,.brand,footer,.bar,#tabs{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--line);height:74px;padding:0 6vw}
+.brand{color:var(--text);font-weight:bold;letter-spacing:2px;gap:12px}
+.brand b{background:var(--red);color:white;padding:0 6px;outline:1px solid var(--red);outline-offset:2px}
+nav{gap:26px;font-size:14px}
+nav a{color:var(--text)}
+main{max-width:1020px;margin:3vh auto;padding:0 20px}
+.hero{position:relative;text-align:center;padding:44px 0 48px}
+.hero svg{position:absolute;width:100%;inset:0;z-index:-1;height:100%}
+h1{font-size:clamp(42px,6vw,72px);letter-spacing:.15em;margin:0 -.15em 0 0;line-height:1.5}
+.hero p{margin:0;color:var(--muted);font-size:15px}
+form,#home,#results,footer{max-width:816px;margin:auto}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+button:hover{color:var(--red)}
+#tabs{gap:24px;font-size:14px;color:var(--muted);margin-bottom:12px}
+#tabs button{padding:4px 0;border-bottom:2px solid transparent}
+#tabs [aria-pressed=true]{color:var(--red);border-color:currentColor;font-weight:bold}
+.bar{background:#fffefa;border:1px solid #b9bdb0;padding:8px;border-radius:10px;box-shadow:0 6px 16px #323e2b0a}
+.bar:focus-within{outline:2px solid #8d9f94}
+input{flex:1;min-width:0;outline:none;font-size:17px;padding:0 13px}
+.submit{background:var(--red);font-size:18px;color:white;padding:10px 24px;border-radius:6px}
+.submit:hover{color:white;background:#772812}
+.submit span{margin-left:13px}
+h2{font-size:20px;letter-spacing:2px;margin:34px 0 12px}
+#examples{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+#examples button{display:flex;text-align:left;align-items:center;padding:15px 0;border-top:1px solid var(--line);font-size:15px;gap:14px}
+#examples span{color:var(--red);font:italic 15px Georgia}
+footer{gap:18px;font-size:13px;flex-wrap:wrap;justify-content:center;margin:45px auto 24px;color:var(--muted)}
+article{background:#fffefa;padding:20px 28px;margin:24px 0;border:1px solid var(--line);border-radius:8px}
+article h2{margin-top:0;letter-spacing:0;font-size:24px}
+small,.tag,summary{color:var(--muted);font-size:14px}
+.tag{color:var(--red);font-weight:bold}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+summary:hover{color:var(--red)}
+.row{padding:7px 0;overflow-wrap:anywhere}
+.row a,.scene a{font-size:13px;margin-right:12px}
+.blue{color:#225e89}
+.scene{padding:12px 0;border-bottom:1px dashed var(--line)}
+.scene:last-child{border:none}
+.scene p{margin:0 0 6px}
+.white{font-size:14px;color:var(--muted)}
+.compact .hero{display:none}
+#results>button{color:var(--red);padding:16px 0}
+[hidden]{display:none!important}
+@media(max-width:650px){
+header{height:62px}.brand{font-size:14px;letter-spacing:0}nav{gap:14px;font-size:12px}
+#examples{grid-template-columns:1fr}
+.hero{padding:24px 0 42px;overflow:hidden}.hero svg{top:18px;transform:scale(1.4);opacity:.45}
+.hero p{font-size:13px}
+#tabs{gap:0;justify-content:space-between}
+.submit{padding:8px 17px}.submit span{display:none}
+input{font-size:16px;padding:0 5px}
+article{padding:16px}footer{gap:8px}main{padding:0 14px}
+}

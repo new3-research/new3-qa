@@ -1,0 +1,50 @@
+import unittest
+
+from indexer import build, rows
+from qa import ask
+
+
+class SearchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.stats = build()
+
+    def test_all_theories(self):
+        self.assertEqual(self.stats["理论"], 87)
+        self.assertEqual(self.stats["scenes"], 162)
+        for title, model, proof, _ in rows("theories/models.tsv"):
+            with self.subTest(title=title):
+                doc = ask(title, "理论")["results"][0]
+                self.assertEqual((doc["title"], doc["model"], doc["proof"]), (title, model, proof))
+                self.assertTrue(doc["quotes"] and doc["scenes"])
+                for scene in doc["scenes"]:
+                    self.assertTrue(scene["details"])
+                    self.assertIn("?t=",scene["video"])
+
+    def test_questions(self):
+        for q, part in [
+            ("文关羽和武关羽分别是谁？","武关羽指周仓"),
+            ("唐小虎什么时候转正的？","蒋钦"),
+            ("曹操的十六字兵法是什么？","败兵必哀"),
+            ("哪些人物具有窃听能力？","吴国太"),
+            ("哪些场景出现过日行五百里的行军记录？","一天一夜"),
+            ("折棒什么时候第一次提出传送门理论？","010"),
+            ("国道传送门最早在哪一期？","127"),
+            ("小沛为什么环徐州运动？","第 44 期"),
+            ("是啊，吃什么？","袁术")]:
+            with self.subTest(q=q):
+                self.assertIn(part, ask(q)["results"][0]["answer"])
+
+    def test_casting(self):
+        self.assertFalse(ask("孙乾是不是还兼职过诸葛亮？")["results"])
+        self.assertEqual(ask("孙乾演过黄忠吗")["results"][0]["scenes"][0]["ep"],"151")
+
+    def test_tracks(self):
+        for track, term in [("原片","打开南城门"),("折棒","传送门")]:
+            data = ask(term, track)
+            self.assertGreater(data["count"],0)
+            for hit in data["hits"]:
+                self.assertEqual(hit[-1],track)
+                self.assertIn(term,hit[2])
+        self.assertEqual(ask("唐小虎","人物")["results"][0]["kind"],"人物")
+        self.assertFalse(ask("紫色火星人的首次登月仪式")["results"])

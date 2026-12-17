@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新三问道 · 折棒理论检索</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><a href="/" class="brand"><b>叁</b> 新三理论研究院</a>
+<nav><a href="https://github.com/new3-research/zhebang/tree/main/theories">理论库</a><a href="https://github.com/new3-research/new3-qa">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<svg viewBox="0 0 1020 230" aria-hidden="true">
+<defs>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#718782"/><stop offset="1" stop-color="#718782" stop-opacity="0"/></linearGradient>
+<filter id="ink" x="-10%" y="-20%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".042 .12" numOctaves="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="19"/></filter>
+<g id="boat" fill="#344940"><path d="M0 0Q18 4 43 -2L36 4H8Z M12 0L16 -5H25L30 0Z M31 0V-23H32V0Z M30 -21Q16 -18 15 -8L30 -9Z"/></g>
+</defs>
+<circle fill="#c76043" cx="801" cy="90" r="31"/>
+<g fill="url(#fade)" filter="url(#ink)">
+<path opacity=".35" d="M0 124L91 81 120 99 177 56 208 98 249 110 283 93 382 176 0 207ZM615 162L735 106 771 121 843 61 908 92 952 33 1020 89V209H615Z"/>
+<path opacity=".65" d="M0 116L52 93 84 133 145 90 202 147 249 134 340 188H0ZM676 185L775 139 798 149 895 83 936 125 1020 69V191Z"/>
+<path d="M0 101L30 127 72 140 113 138 203 190H0ZM832 183L916 142 954 151 1020 108V193Z"/>
+</g>
+<g fill="none" stroke="#54645c" stroke-width="1.4"><path d="M242 68q6 -1 11 4q1 -6 9 -8M265 50q6 1 8 4q2 -5 8 -5M278 71q4 0 6 3q2 -4 5 -4"/></g>
+<use href="#boat" x="780" y="180"/><use href="#boat" transform="translate(211 189) scale(.6)"/>
+<path fill="none" stroke="#91a19c" opacity=".6" d="M743 188h57m-7 5h49m-658 2h45m-83 6h60m596 -4h79"/>
+</svg>
+<h1>新三问道</h1>
+<p>查折棒原话，读剧情观测，追溯每条理论。</p>
+</section>
+<form>
+<div id="tabs" aria-label="检索范围"></div>
+<div class="bar"><input id="query" required maxlength="150" autocomplete="off" aria-label="检索问题" placeholder="文关羽和武关羽分别是谁？"><button class="submit">问道 <span>→</span></button></div>
+</form>
+<section id="home"><h2>诸侯常问</h2><div id="examples"></div></section>
+<div id="results" aria-live="polite"></div>
+<footer id="stats"></footer>
+</main>
+</body>
+</html>

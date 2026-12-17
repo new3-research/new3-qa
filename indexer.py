@@ -52,6 +52,11 @@ def build():
         url, = con.execute("select url from cues where ep=? and stamp=? and track='折棒' and body=?",
                            (ep, stamp, body)).fetchone()
         quotes[title].append([ep, stamp, body, url])
+    details = defaultdict(list)
+    with (K / "observations/details.tsv").open() as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            oid = row.pop("观测编号")
+            details[oid].append({k:v for k,v in row.items() if v != "-"})
     for ref, titles, basis, note in rows("observations/events.tsv"):
         ep, span = ref.split(":")
         a, b = map(int, span.split("-"))
@@ -61,7 +66,7 @@ def build():
         source = base + f"observations/scenes.md#obs-{ep}-{a}"
         for title in titles.split("|"):
             scenes[title].append(dict(ep=ep, stamp=stamp, basis=basis, note=note, video=url,
-                                      source=source, white=white))
+                                      source=source, white=white, details=details[f"obs-{ep}-{a}"]))
     for title, decl, proof, scope in rows("theories/models.tsv"):
         if not quotes[title] or not scenes[title]:
             raise ValueError(title)
@@ -78,7 +83,7 @@ def build():
         doc("人物", title, keys, answer=f"称呼命中 {count} 期，蓝字 {blue} 行，白字 {white} 行。"+note,
             example=[stamp,text,url], lean=base+"Zhebang/People.lean#L"+line)
     counts = dict(con.execute("select kind,count(*) from docs group by kind"))
-    counts.update(episodes=len(eps), cues=con.execute("select count(*) from cues").fetchone()[0], rev=rev)
+    counts.update(scenes=len(details), episodes=len(eps), cues=con.execute("select count(*) from cues").fetchone()[0], rev=rev)
     con.execute("insert into meta values (?)", (json.dumps(counts),))
     con.commit()
     con.close()
