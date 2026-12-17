@@ -34,6 +34,11 @@
 <form>
 <div id="tabs" aria-label="检索范围"></div>
 <div class="bar"><input id="query" required maxlength="150" autocomplete="off" aria-label="检索问题" placeholder="文关羽和武关羽分别是谁？"><button class="submit">问道 <span>→</span></button></div>
+<div class="ai-controls">
+<label><input type="checkbox" id="ai" disabled> AI 问答</label>
+<small id="ai-note">默认本地检索</small>
+<button id="clear" type="button" hidden>清除上文</button>
+</div>
 </form>
 <section id="home"><h2>诸侯常问</h2><div id="examples"></div></section>
 <div id="results" aria-live="polite"></div>

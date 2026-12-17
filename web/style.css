@@ -60,3 +60,8 @@ header{height:62px}.brand{font-size:14px;letter-spacing:0}nav{gap:14px;font-size
 input{font-size:16px;padding:0 5px}
 article{padding:16px}footer{gap:8px}main{padding:0 14px}
 }
+.ai-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.ai-controls label{white-space:nowrap;cursor:pointer}
+.ai-controls input{accent-color:var(--red);vertical-align:middle}
+.ai-controls button{color:var(--red);padding:0}
+.ai-controls small{font-size:13px}

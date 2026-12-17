@@ -7,9 +7,35 @@ from urllib.parse import parse_qs, urlsplit
 
 from indexer import DB, ROOT, build, revision
 from qa import ask
+from backend.llm.client import Client
+from backend.llm.config import load
+from backend.qa.pipeline import answer
 
 
 class Handler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if self.path != "/api/ask":
+            return self.send_error(404)
+        origin = "http://127.0.0.1:" + str(self.server.server_port)
+        if (self.headers.get("Origin", origin) != origin or
+                self.headers.get("Host") != origin[7:] or
+                self.headers.get_content_type() != "application/json"):
+            return self.send_error(403)
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 8192:
+                raise ValueError()
+            payload = json.loads(self.rfile.read(size))
+            q, history = payload["question"], payload.get("history", [])
+            if (not isinstance(q, str) or not 1 <= len(q.strip()) <= 150 or
+                    not isinstance(history, list) or len(history) > 3 or
+                    any(not isinstance(h, str) or len(h) > 150 for h in history)):
+                raise ValueError()
+        except (ValueError, TypeError, KeyError, RecursionError):
+            return self.send_error(400)
+        result = answer(q.strip(), history, self.server.client)
+        self.respond(json.dumps(result,ensure_ascii=False).encode(),"application/json")
+
     def do_GET(self):
         url = urlsplit(self.path)
         if url.path == "/api/search":
@@ -49,6 +75,12 @@ if __name__ == "__main__":
     if stats.get("rev")!=revision() or DB.stat().st_mtime < (ROOT/"indexer.py").stat().st_mtime:
         stats = build()
     with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as app:
-        app.stats = stats
+        try:
+            cfg = load()
+        except (ValueError, OSError):
+            print("模型配置不可用，继续使用本地检索。")
+            cfg = None
+        app.client = Client(cfg) if cfg else None
+        app.stats = dict(stats, ai=bool(cfg))
         print(f"新三问道 http://127.0.0.1:{app.server_port}",flush=True)
         app.serve_forever()
