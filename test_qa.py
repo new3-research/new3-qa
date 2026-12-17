@@ -25,9 +25,23 @@ class SearchTests(unittest.TestCase):
             self.assertTrue(any(r[0] == "033" and "虾兵蟹将" in r[2] for r in item["reuses"]))
         self.assertEqual(ask("东海帝王")["results"][0]["original"][0], "066")
 
+    def test_geography(self):
+        for q, model in [
+            ("袁绍为什么忽近忽远？", "Locations.invitations"),
+            ("武都是中立城池吗", "Geography.wuduCompatible"),
+            ("汉中到底有多大", "Geography.Hanzhong"),
+            ("张飞的无敌领域有多大", "Fields.ancientCity"),
+            ("夷陵的空间结界", "Regions.Barrier"),
+            ("长安传送门哪一期解锁", "Portals.unlock"),
+            ("荆州的传送门迁到樊城了吗", "Portals.fanHub"),
+            ("国道怎么刷新窃听角色", "Network.Multiplicity"),
+        ]:
+            with self.subTest(q=q):
+                self.assertEqual(ask(q)["results"][0]["model"], model)
+
     def test_all_theories(self):
-        self.assertEqual(self.stats["理论"], 88)
-        self.assertEqual(self.stats["scenes"], 163)
+        self.assertEqual(self.stats["理论"], 114)
+        self.assertEqual(self.stats["scenes"], 206)
         for title, model, proof, _ in rows("theories/models.tsv"):
             with self.subTest(title=title):
                 doc = ask(title, "理论")["results"][0]
