@@ -57,6 +57,16 @@ class SearchTests(unittest.TestCase):
             ("西川到底有多少郡？", "Counties.westCount", "102"),
             ("潼关在渭水哪一边？", "Itineraries.Sketch", "186"),
             ("街亭为什么忽近忽远？", "Itineraries.Jieting", "263"),
+            ("陶商的行军速度是多少？", "Marches.tao", "032"),
+            ("关平星夜走了多少里？", "Marches.guanPing", "200"),
+            ("徐州打了几天外界过了多久？", "ClockCases.duel", "071"),
+            ("徐州城内时间慢几百倍？", "LocalTime.slowXu", "034"),
+            ("葭萌关传信要多久？", "Timelines.dispatch", "203"),
+            ("葭萌关一天有多久？", "LocalTime.dayForMonth", "203"),
+            ("樊城时间流速如何？", "LocalTime.fancheng", "218"),
+            ("江东时间线后移几年？", "Echoes.early", "110"),
+            ("诸葛亮北伐了几年？", "Timelines.north", "280"),
+            ("孙乾跟了刘备多少年？", "Timelines.service", "232"),
             ("西凉到许昌的行军速度是多少？", "Itineraries.west", "185"),
             ("关羽不是天下无敌吗？", "Itineraries.jing", "222"),
         ]:
@@ -67,8 +77,8 @@ class SearchTests(unittest.TestCase):
                 self.assertTrue(item["scenes"] and item["answer"])
 
     def test_all_theories(self):
-        self.assertEqual(self.stats["理论"], 146)
-        self.assertEqual(self.stats["scenes"], 257)
+        self.assertEqual(self.stats["理论"], 189)
+        self.assertEqual(self.stats["scenes"], 310)
         for title, model, proof, _ in rows("theories/models.tsv"):
             with self.subTest(title=title):
                 doc = ask(title, "理论")["results"][0]
