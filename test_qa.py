@@ -47,9 +47,28 @@ class SearchTests(unittest.TestCase):
             with self.subTest(q=q):
                 self.assertEqual(ask(q)["results"][0]["model"], model)
 
+    def test_geographic_settings(self):
+        for question, model, ep in [
+            ("新三的许都在哪个州？", "Districts.xuchang", "053"),
+            ("汝南郡到底在豫州还是冀州？", "Districts.runan", "090"),
+            ("袁术攻徐州为什么必须先打小沛？", "Districts.Approach", "048"),
+            ("小沛属不属于徐州？", "Districts.membership", "044"),
+            ("双重罗生门是什么？", "Districts.doubleGate", "053"),
+            ("西川到底有多少郡？", "Counties.westCount", "102"),
+            ("潼关在渭水哪一边？", "Itineraries.Sketch", "186"),
+            ("街亭为什么忽近忽远？", "Itineraries.Jieting", "263"),
+            ("西凉到许昌的行军速度是多少？", "Itineraries.west", "185"),
+            ("关羽不是天下无敌吗？", "Itineraries.jing", "222"),
+        ]:
+            with self.subTest(question=question):
+                item = ask(question)["results"][0]
+                self.assertEqual(item["model"], model)
+                self.assertIn(ep, {q[0] for q in item["quotes"]})
+                self.assertTrue(item["scenes"] and item["answer"])
+
     def test_all_theories(self):
-        self.assertEqual(self.stats["理论"], 116)
-        self.assertEqual(self.stats["scenes"], 211)
+        self.assertEqual(self.stats["理论"], 146)
+        self.assertEqual(self.stats["scenes"], 257)
         for title, model, proof, _ in rows("theories/models.tsv"):
             with self.subTest(title=title):
                 doc = ask(title, "理论")["results"][0]
