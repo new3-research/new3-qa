@@ -77,8 +77,8 @@ class SearchTests(unittest.TestCase):
                 self.assertTrue(item["scenes"] and item["answer"])
 
     def test_all_theories(self):
-        self.assertEqual(self.stats["理论"], 189)
-        self.assertEqual(self.stats["scenes"], 310)
+        self.assertEqual(self.stats["理论"], 242)
+        self.assertEqual(self.stats["scenes"], 363)
         for title, model, proof, _ in rows("theories/models.tsv"):
             with self.subTest(title=title):
                 doc = ask(title, "理论")["results"][0]
