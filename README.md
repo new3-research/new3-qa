@@ -49,7 +49,7 @@ python3 server.py
 
 ## 数据和边界
 
-[knowledge](https://github.com/new3-research/zhebang) 锁定主知识库，递归引用字幕与梗库。当前包含 298 期、159,855 行字幕、241 条登记说法、362 场观测、413 个人物和 223 条梗。[时间与行军](https://github.com/new3-research/zhebang/blob/main/observations/chronology.md)可查“陶商的行军速度是多少”“江东时间线后移几年”“诸葛亮北伐了几年”。地理问题可查“汝南在哪个州”“西川有多少郡”“小沛属不属于徐州”“武都是中立城池吗”“袁绍为什么忽近忽远”或[复核记录](https://github.com/new3-research/zhebang/blob/main/observations/geography.md)。搜“袁术为什么是东海龙王”可查看理论、剧情观测和 Lean 源码，也可在梗条目中展开跨期复用线索，按字幕命中跳回视频核对。复用线索仅表示字面匹配。白字选段包含邻近上下文。演员辨认来自折棒解说，不能用来认定剧中人物真的在不同阵营任职。
+[knowledge](https://github.com/new3-research/zhebang) 锁定主知识库，递归引用字幕与梗库。当前包含 298 期、159,855 行字幕、241 条登记说法、362 场观测、413 个人物和 224 条梗。[时间与行军](https://github.com/new3-research/zhebang/blob/main/observations/chronology.md)可查“陶商的行军速度是多少”“江东时间线后移几年”“诸葛亮北伐了几年”。地理问题可查“汝南在哪个州”“西川有多少郡”“小沛属不属于徐州”“武都是中立城池吗”“袁绍为什么忽近忽远”或[复核记录](https://github.com/new3-research/zhebang/blob/main/observations/geography.md)。搜“袁术为什么是东海龙王”可查看理论、剧情观测和 Lean 源码，也可在梗条目中展开跨期复用线索，按字幕命中跳回视频核对。复用线索仅表示字面匹配。白字选段包含邻近上下文。演员辨认来自折棒解说，不能用来认定剧中人物真的在不同阵营任职。
 
 首版用 SQLite、关键词和有限的问法规则。常问摘要由项目整理，原话取自字幕。开放式提问可能只有相关材料，也可能无匹配。默认不调用外部模型。自然语言答案未执行在线 Lean 证明。可在知识库中用 Lean 4.36.0 独立复核模型与证据关联。
 
