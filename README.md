@@ -93,4 +93,4 @@ LLM_MODEL=替换为已安装的模型名
 
 ## 持续集成
 
-[查看检查流程](.github/workflows/ci.yml) · [合并要求](CONTRIBUTING.md#合并前检查)
+[查看检查流程](.github/workflows/validate.yaml) · [合并要求](CONTRIBUTING.md#合并前检查)

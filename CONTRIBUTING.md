@@ -25,4 +25,4 @@
 
 ## 合并前检查
 
-所有面向 `main` 的 PR 必须通过 [CI](.github/workflows/ci.yml) 中的 `QA` 检查，管理员同样适用。该任务会重建检索索引，运行 Python 测试并检查前端 JavaScript 语法。若目标分支已更新，先同步最新的 `main` 并等待重新检查。遇到失败请在 PR 的 Checks 中查看日志，修正后推送到原分支。
+所有面向 `main` 的 PR 必须通过 [CI](.github/workflows/validate.yaml) 中的 `QA` 检查，管理员同样适用。该任务会重建检索索引，运行 Python 测试并检查前端 JavaScript 语法。若目标分支已更新，先同步最新的 `main` 并等待重新检查。遇到失败请在 PR 的 Checks 中查看日志，修正后推送到原分支。
